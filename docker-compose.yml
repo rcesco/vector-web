@@ -1,0 +1,50 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vecview-app
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=vecview_epi
+      - DB_USERNAME=vecview
+      - DB_PASSWORD=vecview123
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - vecview-network
+
+  db:
+    image: mysql:8.0
+    container_name: vecview-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: vecview_epi
+      MYSQL_USER: vecview
+      MYSQL_PASSWORD: vecview123
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seeds.sql:/docker-entrypoint-initdb.d/02-seeds.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - vecview-network
+
+volumes:
+  mysql-data:
+
+networks:
+  vecview-network:
+    driver: bridge

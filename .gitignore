@@ -1,0 +1,12 @@
+/vendor/
+.env
+.env.local
+*.log
+/public/uploads/*
+!/public/uploads/.gitkeep
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
