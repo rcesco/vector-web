@@ -62,6 +62,12 @@
                             <?php endif; ?>
                         </a>
                     </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="/epi/all">
+                            <i class="ri-file-list-2-line"></i> <span>Todas Solicitações</span>
+                        </a>
+                    </li>
                 <?php endif; ?>
 
                 <li class="menu-title"><span>Conta</span></li>
