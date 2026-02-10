@@ -173,6 +173,12 @@ $statusLabels = [
                     </a>
                 <?php endif; ?>
 
+                <?php if ($confirmation): ?>
+                    <a href="/epi/<?= $request['id'] ?>/certificate" class="btn btn-primary w-100 mb-2" target="_blank">
+                        <i class="ri-printer-line me-1"></i> Imprimir Certificado
+                    </a>
+                <?php endif; ?>
+
                 <?php if (in_array($user['role'], ['admin', 'supervisor']) && $request['status'] === 'pendente'): ?>
                     <button type="button" class="btn btn-success w-100 mb-2" onclick="approveRequest(<?= $request['id'] ?>)">
                         <i class="ri-check-line me-1"></i> Aprovar
